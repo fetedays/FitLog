@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>나의 운동 이야기 - 스마트싱스 운동 기록</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -68,8 +68,8 @@
       </div>
     </header>
 
-    <!-- 2. 상단 세그먼트 캡슐 스위치 ([나의 성장] / [운동 기록] - 44px 터치 영역 확보) -->
-    <nav class="my-3 md:my-4 p-1 rounded-full bg-[#E4E4E7]/70 backdrop-blur-sm grid grid-cols-2 gap-1 text-xs font-bold max-w-md mx-auto" aria-label="메인 탭 네비게이션">
+    <!-- 2. 상단 세그먼트 캡슐 스위치 (태블릿/PC 전용 — 모바일은 하단 플로팅 독으로 단일화) -->
+    <nav class="hidden md:grid my-3 md:my-4 p-1 rounded-full bg-[#E4E4E7]/70 backdrop-blur-sm grid-cols-2 gap-1 text-xs font-bold max-w-md mx-auto" aria-label="메인 탭 네비게이션">
       <button id="topTabGrowthBtn" type="button" class="py-3 min-h-[44px] rounded-full bg-[#18181B] text-white shadow-sm flex items-center justify-center space-x-1.5 transition active:scale-95">
         <svg class="w-3.5 h-3.5 text-[#E11D48]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
@@ -257,27 +257,23 @@
             </div>
 
             <h2 class="text-xl font-black text-[#111113] tracking-tight leading-snug" id="growthHighlightText">
-              운동 기록을 분석하고 있어.
+              운동 기록을 분석하고 있어요.
             </h2>
-            <p class="text-xs text-[#71717A] font-bold" id="growthCompareSub">
+            <p class="text-xs text-[#52525B] font-bold" id="growthCompareSub">
               이전 대비 데이터 계산 중
             </p>
 
-            <!-- 이전 대비 세부 횟수 및 시간 비교 2열 그리드 -->
-            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#F4F4F6]" id="growthCompareStats">
-              <div class="p-2.5 rounded-2xl bg-[#F8F8FA] border border-black/[0.03] flex items-center justify-between">
-                <div>
-                  <span class="text-xs font-bold text-[#71717A] block">운동 횟수 추세</span>
-                  <span class="text-sm font-black text-[#111113]" id="compareCountDetail">0회 → 0회</span>
-                </div>
+            <!-- 이전 대비 핵심 추세 1줄 인라인 칩 (중복 정보 다이어트) -->
+            <div class="flex flex-wrap items-center gap-2 pt-2.5 border-t border-[#F4F4F6]" id="growthCompareStats">
+              <div class="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-full bg-[#F8F8FA] border border-black/[0.04]">
+                <span class="text-xs font-bold text-[#52525B]">횟수</span>
+                <span class="text-xs font-black text-[#111113]" id="compareCountDetail">0회 → 0회</span>
                 <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800" id="compareCountDiffBadge">+0회</span>
               </div>
-              <div class="p-2.5 rounded-2xl bg-[#F8F8FA] border border-black/[0.03] flex items-center justify-between">
-                <div>
-                  <span class="text-xs font-bold text-[#71717A] block">운동 시간 추세</span>
-                  <span class="text-sm font-black text-[#111113]" id="compareDurationDetail">0분 → 0분</span>
-                </div>
-                <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800" id="compareDurationDiffBadge">+0분</span>
+              <div class="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-full bg-[#F8F8FA] border border-black/[0.04]">
+                <span class="text-xs font-bold text-[#52525B]">시간</span>
+                <span class="text-xs font-black text-[#111113]" id="compareDurationDetail">0분 → 0분</span>
+                <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800" id="compareDurationDiffBadge">+0분</span>
               </div>
             </div>
           </section>
@@ -414,12 +410,12 @@
             <h2 class="text-sm font-black text-[#111113] tracking-tight">운동 활동 분석</h2>
           </div>
 
-          <!-- 일단위, 주단위, 월단위 세그먼트 스위치 -->
+          <!-- 일단위, 주단위, 월단위, 연단위 세그먼트 스위치 -->
           <div class="flex items-center p-0.5 rounded-full bg-[#F4F4F6] text-xs font-bold border border-black/[0.04]" id="feedUnitSwitch">
-            <button type="button" data-feed-unit="daily" class="feed-unit-btn px-2.5 py-1 rounded-full bg-[#18181B] text-white shadow-sm transition">일간</button>
-            <button type="button" data-feed-unit="weekly" class="feed-unit-btn px-2.5 py-1 rounded-full text-[#71717A] hover:text-[#111113] transition">주간</button>
-            <button type="button" data-feed-unit="monthly" class="feed-unit-btn px-2.5 py-1 rounded-full text-[#71717A] hover:text-[#111113] transition">월간</button>
-            <button type="button" data-feed-unit="yearly" class="feed-unit-btn px-2.5 py-1 rounded-full text-[#71717A] hover:text-[#111113] transition">연간</button>
+            <button type="button" data-feed-unit="daily" class="feed-unit-btn px-3 py-2 min-h-[36px] rounded-full bg-[#18181B] text-white shadow-sm transition active:scale-95">일간</button>
+            <button type="button" data-feed-unit="weekly" class="feed-unit-btn px-3 py-2 min-h-[36px] rounded-full text-[#52525B] hover:text-[#111113] transition active:scale-95">주간</button>
+            <button type="button" data-feed-unit="monthly" class="feed-unit-btn px-3 py-2 min-h-[36px] rounded-full text-[#52525B] hover:text-[#111113] transition active:scale-95">월간</button>
+            <button type="button" data-feed-unit="yearly" class="feed-unit-btn px-3 py-2 min-h-[36px] rounded-full text-[#52525B] hover:text-[#111113] transition active:scale-95">연간</button>
           </div>
         </div>
 
@@ -454,8 +450,8 @@
                 <circle id="ringArcDays" cx="60" cy="60" r="35" fill="none" stroke="#18181B" stroke-width="8" stroke-linecap="round"
                   stroke-dasharray="219.9" stroke-dashoffset="219.9" class="transition-all duration-700 ease-out" />
 
-                <!-- 링 3: 안쪽 (검정 30% / 그레이) - 목표 횟수 달성률 -->
-                <circle id="ringArcFreq" cx="60" cy="60" r="22" fill="none" stroke="rgba(0, 0, 0, 0.30)" stroke-width="8" stroke-linecap="round"
+                <!-- 링 3: 안쪽 (슬레이트) - 목표 횟수 달성률 -->
+                <circle id="ringArcFreq" cx="60" cy="60" r="22" fill="none" stroke="#64748B" stroke-width="8" stroke-linecap="round"
                   stroke-dasharray="138.2" stroke-dashoffset="138.2" class="transition-all duration-700 ease-out" />
               </svg>
             </div>
@@ -486,16 +482,16 @@
                 <span class="text-[13px] md:text-sm font-black text-[#18181B] px-2.5 py-1 rounded-full bg-[#E4E4E7]/70 flex-shrink-0 shadow-sm" id="ringLegendVal2">26%</span>
               </div>
 
-              <!-- 지표 3: 목표 횟수 달성 (검정 30% / 그레이) -->
+              <!-- 지표 3: 목표 횟수 달성 (슬레이트) -->
               <div class="flex items-center justify-between py-1.5">
                 <div class="flex items-center space-x-2.5 min-w-0">
-                  <span class="w-3 h-3 rounded-full bg-[#9CA3AF] flex-shrink-0"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#64748B] flex-shrink-0"></span>
                   <div class="min-w-0">
-                    <span class="text-[13px] md:text-sm font-semibold text-[#71717A] block leading-tight truncate" id="ringLegendLabel3">월간 목표 횟수 달성</span>
+                    <span class="text-[13px] md:text-sm font-semibold text-[#52525B] block leading-tight truncate" id="ringLegendLabel3">월간 목표 횟수 달성</span>
                     <span class="text-[14px] md:text-base font-black text-[#111113] block mt-0.5 leading-tight truncate" id="ringLegendSub3">8회 / 12회</span>
                   </div>
                 </div>
-                <span class="text-[13px] md:text-sm font-black text-[#71717A] px-2.5 py-1 rounded-full bg-[#E4E4E7]/70 flex-shrink-0 shadow-sm" id="ringLegendVal3">67%</span>
+                <span class="text-[13px] md:text-sm font-black text-[#3F3F46] px-2.5 py-1 rounded-full bg-[#E4E4E7] flex-shrink-0 shadow-sm" id="ringLegendVal3">67%</span>
               </div>
             </div>
           </div>
@@ -521,7 +517,7 @@
             <span class="text-xs font-semibold text-[#71717A]" id="feedChartHint">막대를 눌러 날짜별 확인</span>
           </div>
           
-          <div class="w-full h-28 bg-[#F8F8FA] rounded-2xl p-2.5 border border-black/[0.03] flex items-end justify-between px-2" id="feedVolumeBarContainer">
+          <div class="w-full h-32 bg-[#F8F8FA] rounded-2xl p-2.5 border border-black/[0.03] flex items-end justify-between gap-1 px-2" id="feedVolumeBarContainer">
           </div>
         </div>
 
@@ -534,18 +530,18 @@
         <div class="lg:col-span-5 space-y-4 lg:sticky lg:top-4">
           <!-- 4-2. 운동 달력 뷰 카드 (월간 달력, 오늘 이동, 선택 강조) -->
           <section class="p-4 rounded-3xl bg-white border border-black/[0.04] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-3">
-            <!-- 캘린더 상단 월/연도 네비게이션 -->
-            <div class="flex items-center justify-between border-b border-[#F4F4F6] pb-2.5">
-              <div class="flex items-center space-x-2">
-                <span class="text-base font-black text-[#111113]" id="calCurrentMonthTitle">2026년 10월</span>
-                <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#FFF1F2] text-[#E11D48] font-bold" id="calMonthWorkoutCount">0일 운동 완료</span>
+            <!-- 캘린더 상단 월/연도 네비게이션 (모바일 좁은 폭 자동 줄바꿈 대응) -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#F4F4F6] pb-3">
+              <div class="flex items-center space-x-2 min-w-0">
+                <span class="text-base font-black text-[#111113] whitespace-nowrap" id="calCurrentMonthTitle">2026년 10월</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#FFF1F2] text-[#BE123C] font-bold whitespace-nowrap" id="calMonthWorkoutCount">0일 운동 완료</span>
               </div>
-              <div class="flex items-center space-x-1">
-                <button id="btnCalPrevYear" type="button" class="w-8 h-8 rounded-full bg-[#F4F4F6] hover:bg-[#E4E4E7] active:scale-95 flex items-center justify-center text-xs text-[#71717A] hover:text-[#111113] font-black transition shadow-sm" title="이전 해 (1년 전)">«</button>
-                <button id="btnCalPrevMonth" type="button" class="w-8 h-8 rounded-full bg-[#F4F4F6] hover:bg-[#E4E4E7] active:scale-95 flex items-center justify-center text-base text-[#111113] font-bold transition shadow-sm" title="이전 달">&lsaquo;</button>
-                <button id="btnCalToday" type="button" class="min-h-[32px] px-2.5 py-1 rounded-full bg-[#F4F4F6] hover:bg-[#E4E4E7] active:scale-95 text-xs text-[#18181B] font-bold transition shadow-sm" title="오늘로 이동">오늘</button>
-                <button id="btnCalNextMonth" type="button" class="w-8 h-8 rounded-full bg-[#F4F4F6] hover:bg-[#E4E4E7] active:scale-95 flex items-center justify-center text-base text-[#111113] font-bold transition shadow-sm" title="다음 달">&rsaquo;</button>
-                <button id="btnCalNextYear" type="button" class="w-8 h-8 rounded-full bg-[#F4F4F6] hover:bg-[#E4E4E7] active:scale-95 flex items-center justify-center text-xs text-[#71717A] hover:text-[#111113] font-black transition shadow-sm" title="다음 해 (1년 후)">»</button>
+              <div class="flex items-center space-x-1 flex-shrink-0 ml-auto">
+                <button id="btnCalPrevYear" type="button" class="w-9 h-9 rounded-full bg-[#F4F4F6] hover:bg-[#E4E4E7] active:scale-95 flex items-center justify-center text-xs text-[#52525B] hover:text-[#111113] font-black transition shadow-sm" title="이전 해 (1년 전)" aria-label="이전 해">«</button>
+                <button id="btnCalPrevMonth" type="button" class="w-9 h-9 rounded-full bg-[#F4F4F6] hover:bg-[#E4E4E7] active:scale-95 flex items-center justify-center text-base text-[#111113] font-bold transition shadow-sm" title="이전 달" aria-label="이전 달">&lsaquo;</button>
+                <button id="btnCalToday" type="button" class="min-h-[36px] px-3 py-1.5 rounded-full bg-[#F4F4F6] hover:bg-[#E4E4E7] active:scale-95 text-xs text-[#18181B] font-bold transition shadow-sm whitespace-nowrap" title="오늘로 이동">오늘</button>
+                <button id="btnCalNextMonth" type="button" class="w-9 h-9 rounded-full bg-[#F4F4F6] hover:bg-[#E4E4E7] active:scale-95 flex items-center justify-center text-base text-[#111113] font-bold transition shadow-sm" title="다음 달" aria-label="다음 달">&rsaquo;</button>
+                <button id="btnCalNextYear" type="button" class="w-9 h-9 rounded-full bg-[#F4F4F6] hover:bg-[#E4E4E7] active:scale-95 flex items-center justify-center text-xs text-[#52525B] hover:text-[#111113] font-black transition shadow-sm" title="다음 해 (1년 후)" aria-label="다음 해">»</button>
               </div>
             </div>
 
@@ -621,10 +617,11 @@
     <div class="bg-white/95 backdrop-blur-xl rounded-full p-1.5 px-3 shadow-[0_12px_36px_rgba(0,0,0,0.12)] border border-black/[0.06] flex items-center space-x-3 pointer-events-auto" role="navigation" aria-label="하단 네비게이션">
       
       <!-- 1) 나의 성장 탭 버튼 -->
-      <button id="tabGrowthBtn" type="button" class="w-11 h-11 rounded-full bg-[#18181B] text-white flex items-center justify-center shadow-sm active:scale-95 transition" title="나의 성장 탭으로 이동" aria-label="나의 성장 탭">
-        <svg class="w-5 h-5 text-[#E11D48]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <button id="tabGrowthBtn" type="button" class="min-h-[44px] px-4 rounded-full bg-[#18181B] text-white text-xs font-bold flex items-center justify-center space-x-1.5 shadow-sm active:scale-95 transition whitespace-nowrap" title="나의 성장 탭으로 이동" aria-label="나의 성장 탭">
+        <svg class="w-4 h-4 text-[#E11D48] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
         </svg>
+        <span>성장</span>
       </button>
 
       <!-- 2) 중앙 크림슨 레드 [+] 액션 버튼 (운동 기록 추가) -->
@@ -635,10 +632,11 @@
       </button>
 
       <!-- 3) 운동 기록 탭 버튼 -->
-      <button id="tabRecordsBtn" type="button" class="w-11 h-11 rounded-full text-[#71717A] hover:text-[#18181B] flex items-center justify-center active:scale-95 transition" title="운동 기록 탭으로 이동" aria-label="운동 기록 탭">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <button id="tabRecordsBtn" type="button" class="min-h-[44px] px-4 rounded-full text-[#52525B] hover:text-[#18181B] text-xs font-bold flex items-center justify-center space-x-1.5 active:scale-95 transition whitespace-nowrap" title="운동 기록 탭으로 이동" aria-label="운동 기록 탭">
+        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
         </svg>
+        <span>기록</span>
       </button>
 
     </div>
@@ -656,7 +654,7 @@
           </svg>
           <span>목표 설정</span>
         </h3>
-        <button id="btnCloseGoalModal" type="button" class="p-1 rounded-lg text-[#71717A] hover:text-[#111113]">
+        <button id="btnCloseGoalModal" type="button" aria-label="닫기" class="w-10 h-10 -mr-1.5 rounded-xl text-[#52525B] hover:text-[#111113] hover:bg-[#F4F4F6] flex items-center justify-center transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
@@ -710,7 +708,7 @@
           <svg class="w-4 h-4 text-[#E11D48]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
           <span>목표 달성 히스토리</span>
         </h3>
-        <button id="btnCloseGoalHistoryModal" type="button" class="p-1 rounded-lg text-[#71717A] hover:text-[#111113]">
+        <button id="btnCloseGoalHistoryModal" type="button" aria-label="닫기" class="w-10 h-10 -mr-1.5 rounded-xl text-[#52525B] hover:text-[#111113] hover:bg-[#F4F4F6] flex items-center justify-center transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
@@ -735,7 +733,7 @@
     <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl text-xs text-[#111113] max-h-[90vh] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between border-b border-[#F4F4F6] pb-3">
         <h3 id="modalTitle" class="font-black text-sm">운동 기록 추가</h3>
-        <button id="btnCloseRecordModal" type="button" class="p-1 rounded-lg text-[#71717A] hover:text-[#111113]">
+        <button id="btnCloseRecordModal" type="button" aria-label="닫기" class="w-10 h-10 -mr-1.5 rounded-xl text-[#52525B] hover:text-[#111113] hover:bg-[#F4F4F6] flex items-center justify-center transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
@@ -854,7 +852,7 @@
           <svg class="w-4 h-4 text-[#E11D48]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
           <h3 class="font-black text-sm">데이터 관리 & 구글 시트 연동</h3>
         </div>
-        <button id="btnCloseSheetModal" type="button" class="p-1 rounded-lg text-[#71717A] hover:text-[#111113]">
+        <button id="btnCloseSheetModal" type="button" aria-label="닫기" class="w-10 h-10 -mr-1.5 rounded-xl text-[#52525B] hover:text-[#111113] hover:bg-[#F4F4F6] flex items-center justify-center transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
@@ -915,7 +913,7 @@
         </div>
 
         <!-- 클립보드 복사 보조 버튼 -->
-        <button type="button" id="btnCopyBackupClipboard" class="w-full py-2 rounded-xl bg-white border border-[#E4E4E7] hover:bg-[#F4F4F6] text-[#71717A] text-[11px] font-bold transition flex items-center justify-center space-x-1">
+        <button type="button" id="btnCopyBackupClipboard" class="w-full py-2.5 rounded-xl bg-white border border-[#E4E4E7] hover:bg-[#F4F4F6] text-[#52525B] text-xs font-bold transition flex items-center justify-center space-x-1">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
           <span>클립보드로 JSON 복사</span>
         </button>
@@ -932,9 +930,9 @@
             </svg>
             <span class="font-black text-xs text-[#111113]">크롬 앱 설치 (PWA)</span>
           </div>
-          <span class="text-[10px] font-bold text-[#E11D48]" id="installStatusBadge">확인 중</span>
+          <span class="text-xs font-bold text-[#BE123C]" id="installStatusBadge">확인 중</span>
         </div>
-        <p class="text-[11px] text-[#71717A] leading-relaxed font-medium">
+        <p class="text-xs text-[#52525B] leading-relaxed font-medium">
           독립된 데스크톱 앱 창으로 실행하여 Dock과 Launchpad에서 바로 열 수 있습니다.
         </p>
         <button type="button" id="btnModalInstall" class="w-full py-2.5 px-3 rounded-xl bg-[#18181B] hover:bg-black text-white font-black text-xs flex items-center justify-center space-x-1.5 transition shadow-sm active:scale-95">
@@ -958,37 +956,42 @@
           <span class="w-2.5 h-2.5 rounded-full bg-[#E11D48]"></span>
           <h3 class="font-black text-sm">크롬 앱 설치 안내</h3>
         </div>
-        <button id="btnCloseInstallGuideModal" type="button" class="p-1 rounded-lg text-[#71717A] hover:text-[#111113]">
+        <button id="btnCloseInstallGuideModal" type="button" aria-label="닫기" class="w-10 h-10 -mr-1.5 rounded-xl text-[#52525B] hover:text-[#111113] hover:bg-[#F4F4F6] flex items-center justify-center transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
 
       <div class="space-y-3.5">
         <div class="p-3.5 rounded-2xl bg-[#FFF1F2] border border-[#FECDD3] space-y-1.5">
-          <span class="font-black text-xs text-[#E11D48] block">💡 왜 '설치할 수 없음'이 떴을까요?</span>
-          <p class="text-[11px] text-[#881337] leading-relaxed font-medium">
-            크롬은 보안 정책상 <code class="bg-white/80 px-1 py-0.5 rounded font-mono text-[10px]">file://</code>(파일 직접 열기) 주소에서는 앱 설치 기능을 차단합니다. <strong>로컬 웹 서버(localhost)</strong>를 통해 열어야 크롬 설치 버튼이 활성화됩니다.
+          <span class="font-black text-xs text-[#BE123C] flex items-center space-x-1.5">
+            <svg class="w-4 h-4 flex-shrink-0 text-[#E11D48]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>왜 '설치할 수 없음'이 떴을까요?</span>
+          </span>
+          <p class="text-xs text-[#881337] leading-relaxed font-medium">
+            크롬은 보안 정책상 <code class="bg-white/80 px-1 py-0.5 rounded font-mono text-xs">file://</code>(파일 직접 열기) 주소에서는 앱 설치 기능을 차단합니다. <strong>로컬 웹 서버(localhost)</strong>를 통해 열어야 크롬 설치 버튼이 활성화됩니다.
           </p>
         </div>
 
         <div class="p-3.5 rounded-2xl bg-[#F8F8FA] border border-black/[0.04] space-y-2">
           <div class="flex items-center space-x-1.5">
-            <span class="px-1.5 py-0.5 rounded-md bg-[#18181B] text-white text-[10px] font-black">방법 1</span>
+            <span class="px-2 py-0.5 rounded-md bg-[#18181B] text-white text-xs font-black">방법 1</span>
             <span class="font-black text-xs text-[#111113]">로컬 서버로 실행 (권장 · 원클릭 설치)</span>
           </div>
-          <ol class="text-[11px] text-[#71717A] space-y-1.5 list-decimal list-inside leading-relaxed font-medium">
+          <ol class="text-xs text-[#52525B] space-y-1.5 list-decimal list-inside leading-relaxed font-medium">
             <li>앱 폴더의 <code class="text-[#111113] font-bold bg-white px-1.5 py-0.5 rounded border border-[#E4E4E7]">start_app.command</code> (또는 <code class="text-[#111113] font-bold bg-white px-1.5 py-0.5 rounded border border-[#E4E4E7]">앱_실행하기.command</code>)를 더블 클릭합니다.</li>
-            <li>브라우저가 <code class="text-[#E11D48] font-bold">http://localhost:8080</code>으로 열립니다.</li>
+            <li>브라우저가 <code class="text-[#BE123C] font-bold">http://localhost:8080</code>으로 열립니다.</li>
             <li>크롬 주소창 오른쪽 끝의 <strong>[설치 ⊕]</strong> 아이콘(또는 상단 [앱 설치] 버튼)을 누르면 맥북 독립 앱으로 바로 설치됩니다!</li>
           </ol>
         </div>
 
         <div class="p-3.5 rounded-2xl bg-[#F8F8FA] border border-black/[0.04] space-y-2">
           <div class="flex items-center space-x-1.5">
-            <span class="px-1.5 py-0.5 rounded-md bg-[#71717A] text-white text-[10px] font-black">방법 2</span>
+            <span class="px-2 py-0.5 rounded-md bg-[#52525B] text-white text-xs font-black">방법 2</span>
             <span class="font-black text-xs text-[#111113]">크롬 메뉴에서 즉시 바로가기 생성</span>
           </div>
-          <ol class="text-[11px] text-[#71717A] space-y-1.5 list-decimal list-inside leading-relaxed font-medium">
+          <ol class="text-xs text-[#52525B] space-y-1.5 list-decimal list-inside leading-relaxed font-medium">
             <li>크롬 우측 상단의 <strong>더보기 메뉴(⋮)</strong>를 누릅니다.</li>
             <li><strong>[전송, 저장 및 공유]</strong> &gt; <strong>[바로가기 만들기...]</strong>를 선택합니다.</li>
             <li><strong class="text-[#111113]">'창으로 열기'</strong>에 체크한 뒤 <strong>[만들기]</strong>를 누르면 Dock과 Launchpad에 독립 앱으로 생성됩니다.</li>
@@ -1111,18 +1114,25 @@
       return `${y}-${m}-${day} ${hh}:${mm}:00`;
     }
 
+    function getLocalDateKey(dVal) {
+      const d = parseDate(dVal);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    let toastTimer = null;
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.remove('opacity-0', 'pointer-events-none');
       toast.classList.add('opacity-100');
-      setTimeout(() => {
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
         toast.classList.remove('opacity-100');
         toast.classList.add('opacity-0', 'pointer-events-none');
       }, 2500);
     }
 
-    // 탭 전환 핸들러 (상단 탭과 하단 캡슐 독 동시 동기화)
+    // 탭 전환 핸들러 (상단 탭과 하단 캡슐 독 동시 동기화 + 터치 영역/아이콘 색상 유지)
     function switchTab(tab) {
       currentTab = tab;
       const topTabGrowthBtn = document.getElementById('topTabGrowthBtn');
@@ -1132,12 +1142,23 @@
       const viewGrowth = document.getElementById('viewGrowth');
       const viewRecords = document.getElementById('viewRecords');
 
-      if (tab === 'records') {
-        topTabRecordsBtn.className = 'py-2.5 rounded-full bg-[#18181B] text-white shadow-sm flex items-center justify-center space-x-1.5 transition';
-        topTabGrowthBtn.className = 'py-2.5 rounded-full text-[#71717A] hover:text-[#18181B] flex items-center justify-center space-x-1.5 transition';
+      const setIconAccent = (btn, active) => {
+        const svg = btn?.querySelector('svg');
+        if (!svg) return;
+        svg.classList.toggle('text-[#E11D48]', active);
+      };
 
-        tabRecordsBtn.className = 'w-11 h-11 rounded-full bg-[#18181B] text-white flex items-center justify-center shadow-sm active:scale-95 transition';
-        tabGrowthBtn.className = 'w-11 h-11 rounded-full text-[#71717A] hover:text-[#18181B] flex items-center justify-center active:scale-95 transition';
+      if (tab === 'records') {
+        topTabRecordsBtn.className = 'py-3 min-h-[44px] rounded-full bg-[#18181B] text-white shadow-sm flex items-center justify-center space-x-1.5 transition active:scale-95';
+        topTabGrowthBtn.className = 'py-3 min-h-[44px] rounded-full text-[#52525B] hover:text-[#18181B] flex items-center justify-center space-x-1.5 transition active:scale-95';
+
+        tabRecordsBtn.className = 'min-h-[44px] px-4 rounded-full bg-[#18181B] text-white text-xs font-bold flex items-center justify-center space-x-1.5 shadow-sm active:scale-95 transition whitespace-nowrap';
+        tabGrowthBtn.className = 'min-h-[44px] px-4 rounded-full text-[#52525B] hover:text-[#18181B] text-xs font-bold flex items-center justify-center space-x-1.5 active:scale-95 transition whitespace-nowrap';
+
+        setIconAccent(topTabRecordsBtn, true);
+        setIconAccent(topTabGrowthBtn, false);
+        setIconAccent(tabRecordsBtn, true);
+        setIconAccent(tabGrowthBtn, false);
 
         viewRecords.classList.remove('hidden');
         viewGrowth.classList.add('hidden');
@@ -1146,11 +1167,16 @@
         renderFeedView();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        topTabGrowthBtn.className = 'py-2.5 rounded-full bg-[#18181B] text-white shadow-sm flex items-center justify-center space-x-1.5 transition';
-        topTabRecordsBtn.className = 'py-2.5 rounded-full text-[#71717A] hover:text-[#18181B] flex items-center justify-center space-x-1.5 transition';
+        topTabGrowthBtn.className = 'py-3 min-h-[44px] rounded-full bg-[#18181B] text-white shadow-sm flex items-center justify-center space-x-1.5 transition active:scale-95';
+        topTabRecordsBtn.className = 'py-3 min-h-[44px] rounded-full text-[#52525B] hover:text-[#18181B] flex items-center justify-center space-x-1.5 transition active:scale-95';
 
-        tabGrowthBtn.className = 'w-11 h-11 rounded-full bg-[#18181B] text-white flex items-center justify-center shadow-sm active:scale-95 transition';
-        tabRecordsBtn.className = 'w-11 h-11 rounded-full text-[#71717A] hover:text-[#18181B] flex items-center justify-center active:scale-95 transition';
+        tabGrowthBtn.className = 'min-h-[44px] px-4 rounded-full bg-[#18181B] text-white text-xs font-bold flex items-center justify-center space-x-1.5 shadow-sm active:scale-95 transition whitespace-nowrap';
+        tabRecordsBtn.className = 'min-h-[44px] px-4 rounded-full text-[#52525B] hover:text-[#18181B] text-xs font-bold flex items-center justify-center space-x-1.5 active:scale-95 transition whitespace-nowrap';
+
+        setIconAccent(topTabGrowthBtn, true);
+        setIconAccent(topTabRecordsBtn, false);
+        setIconAccent(tabGrowthBtn, true);
+        setIconAccent(tabRecordsBtn, false);
 
         viewGrowth.classList.remove('hidden');
         viewRecords.classList.add('hidden');
@@ -1353,7 +1379,7 @@
         let indicator = '';
         if (isCompleted) {
           indicator = `
-            <div class="w-5 h-5 rounded-full bg-[#E11D48] text-white flex items-center justify-center text-[10px] font-black shadow-sm mt-1">
+            <div class="w-5 h-5 rounded-full bg-[#E11D48] text-white flex items-center justify-center text-xs font-black shadow-sm mt-1">
               ✓
             </div>
           `;
@@ -1366,14 +1392,14 @@
         } else {
           indicator = `
             <div class="w-5 h-5 flex items-center justify-center mt-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#D4D4D8]"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#A1A1AA]"></span>
             </div>
           `;
         }
 
         html += `
-          <button type="button" class="py-2 px-0.5 rounded-2xl border ${borderClass} ${bgClass} flex flex-col items-center justify-between text-center transition active:scale-95 cursor-pointer" onclick="handleWeeklyCheckinClick('${dateStr}')">
-            <span class="text-[10px] font-bold ${isToday ? 'text-[#E11D48]' : 'text-[#71717A]'}">${dayNames[i]}</span>
+          <button type="button" class="py-2 min-h-[64px] px-0.5 rounded-2xl border ${borderClass} ${bgClass} flex flex-col items-center justify-between text-center transition active:scale-95 cursor-pointer" onclick="handleWeeklyCheckinClick('${dateStr}')">
+            <span class="text-xs font-bold ${isToday ? 'text-[#BE123C]' : 'text-[#52525B]'}">${dayNames[i]}</span>
             <span class="text-xs font-black text-[#111113] my-0.5">${d.getDate()}</span>
             ${indicator}
           </button>
@@ -1386,9 +1412,14 @@
       }
     }
 
-    // 주간 체크인 캡슐 터치 시 -> 운동 기록 탭으로 즉시 전환 & 해당 날짜 선택
+    // 주간 체크인 캡슐 터치 시 -> 운동 기록 탭으로 즉시 전환 & 해당 날짜·월 동기화
     function handleWeeklyCheckinClick(dateStr) {
+      selectedPeriodRange = null;
       selectedCalendarDate = dateStr;
+      const d = parseDate(dateStr);
+      calYear = d.getFullYear();
+      calMonth = d.getMonth();
+      feedVisibleLimit = 10;
       switchTab('records');
       renderCalendar();
       renderFeedActivityCard();
@@ -1686,8 +1717,8 @@
       const compareDurationDiffBadge = document.getElementById('compareDurationDiffBadge');
 
       if (curList.length === 0) {
-        document.getElementById('growthHighlightText').textContent = '해당 기간 운동 기록이 없어.';
-        document.getElementById('growthCompareSub').textContent = '새로운 운동을 시작해봐!';
+        document.getElementById('growthHighlightText').textContent = '해당 기간 운동 기록이 없어요.';
+        document.getElementById('growthCompareSub').textContent = '새로운 운동을 시작해 보세요!';
         compareCountDetail.textContent = '0회';
         compareCountDiffBadge.textContent = '0회';
         compareCountDiffBadge.className = 'text-xs font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700';
@@ -1695,16 +1726,16 @@
         compareDurationDiffBadge.textContent = '0분';
         compareDurationDiffBadge.className = 'text-xs font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700';
       } else if (currentPeriod === 'all') {
-        document.getElementById('growthHighlightText').textContent = `총 ${formatDurationKorean(curMin)}의 운동을 차곡차곡 쌓았어.`;
+        document.getElementById('growthHighlightText').textContent = `총 ${formatDurationKorean(curMin)}의 운동을 차곡차곡 쌓았어요.`;
         document.getElementById('growthCompareSub').textContent = `누적 ${curList.length}회 완료 • 지속하는 힘`;
         compareCountDetail.textContent = `누적 ${curList.length}회`;
         compareCountDiffBadge.textContent = '누적';
         compareCountDiffBadge.className = 'text-xs font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700';
         compareDurationDetail.textContent = `총 ${formatDurationKorean(curMin)}`;
         compareDurationDiffBadge.textContent = '완료';
-        compareDurationDiffBadge.className = 'text-xs font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800';
+        compareDurationDiffBadge.className = 'text-xs font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
       } else {
-        document.getElementById('growthHighlightText').textContent = diffMin >= 0 ? `이전보다 ${diffMin}분 더 운동했어.` : `이전보다 ${Math.abs(diffMin)}분 적게 운동했어.`;
+        document.getElementById('growthHighlightText').textContent = diffMin >= 0 ? `이전보다 ${diffMin}분 더 운동했어요.` : `이전보다 ${Math.abs(diffMin)}분 적게 운동했어요.`;
         document.getElementById('growthCompareSub').textContent = `${prevMin}분 → ${curMin}분 • ${prevList.length}회 → ${curList.length}회`;
         
         compareCountDetail.textContent = `${prevList.length}회 → ${curList.length}회`;
@@ -1713,7 +1744,7 @@
 
         compareDurationDetail.textContent = `${prevMin}분 → ${curMin}분`;
         compareDurationDiffBadge.textContent = `${diffMin >= 0 ? '+' : ''}${diffMin}분 ${diffMin >= 0 ? '↗' : '↘'}`;
-        compareDurationDiffBadge.className = `text-xs font-extrabold px-2 py-0.5 rounded-full ${diffMin >= 0 ? 'bg-rose-100 text-rose-800' : 'bg-slate-100 text-slate-700'}`;
+        compareDurationDiffBadge.className = `text-xs font-extrabold px-2 py-0.5 rounded-full ${diffMin >= 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}`;
       }
 
       // 4분할 지표
@@ -1799,10 +1830,10 @@
       const firstDateLabel = `${firstDateObj.getMonth() + 1}/${firstDateObj.getDate()}`;
       const lastDateLabel = `${lastDateObj.getMonth() + 1}/${lastDateObj.getDate()}`;
       if (chartList.length === 1) {
-        svg.innerHTML += `<text x="${w / 2}" y="${h - 4}" text-anchor="middle" fill="#71717A" font-size="11" font-weight="700">${firstDateLabel}</text>`;
+        svg.innerHTML += `<text x="${w / 2}" y="${h - 4}" text-anchor="middle" fill="#52525B" font-size="12" font-weight="700">${firstDateLabel}</text>`;
       } else {
-        svg.innerHTML += `<text x="14" y="${h - 4}" text-anchor="start" fill="#71717A" font-size="11" font-weight="700">${firstDateLabel}</text>`;
-        svg.innerHTML += `<text x="${w - 14}" y="${h - 4}" text-anchor="end" fill="#71717A" font-size="11" font-weight="700">${lastDateLabel}</text>`;
+        svg.innerHTML += `<text x="14" y="${h - 4}" text-anchor="start" fill="#52525B" font-size="12" font-weight="700">${firstDateLabel}</text>`;
+        svg.innerHTML += `<text x="${w - 14}" y="${h - 4}" text-anchor="end" fill="#52525B" font-size="12" font-weight="700">${lastDateLabel}</text>`;
       }
 
       points.forEach((p, idx) => {
@@ -1819,7 +1850,7 @@
         if (isFirst || isLast || isMax) {
           const anchor = isFirst && points.length > 1 ? 'start' : (isLast && points.length > 1 ? 'end' : 'middle');
           const labelX = isFirst && points.length > 1 ? Math.max(8, p.x - 4) : (isLast && points.length > 1 ? Math.min(w - 8, p.x + 4) : p.x);
-          svg.innerHTML += `<text x="${labelX}" y="${Math.max(11, p.y - 8)}" text-anchor="${anchor}" fill="#111113" font-size="11" font-weight="800">${p.val}분</text>`;
+          svg.innerHTML += `<text x="${labelX}" y="${Math.max(12, p.y - 8)}" text-anchor="${anchor}" fill="#111113" font-size="12" font-weight="800">${p.val}분</text>`;
         }
       });
     }
@@ -1873,10 +1904,10 @@
           const color = b.count > 0 ? (b.isCurrent ? 'bg-[#E11D48]' : 'bg-[#18181B]') : 'bg-[#E4E4E7]';
           return `
             <div class="flex flex-col items-center space-y-0.5 flex-1">
-              <span class="text-xs font-black ${b.count > 0 ? 'text-[#111113]' : 'text-[#A1A1AA]'} leading-tight">${b.count}회</span>
-              <span class="text-[10px] font-bold ${b.durationMin > 0 ? 'text-[#E11D48]' : 'text-[#D4D4D8]'} leading-tight">${b.durationMin}분</span>
+              <span class="text-xs font-black ${b.count > 0 ? 'text-[#111113]' : 'text-[#52525B]'} leading-tight">${b.count}회</span>
+              <span class="text-xs font-bold ${b.durationMin > 0 ? 'text-[#BE123C]' : 'text-[#71717A]'} leading-tight">${b.durationMin}분</span>
               <div class="w-5 rounded-full ${color} transition-all duration-500 mt-1" style="height: ${heightPx}px;"></div>
-              <span class="text-xs ${b.isCurrent ? 'font-black text-[#E11D48]' : 'font-semibold text-[#71717A]'} pt-0.5">${b.label}</span>
+              <span class="text-xs ${b.isCurrent ? 'font-black text-[#BE123C]' : 'font-semibold text-[#52525B]'} pt-0.5">${b.label}</span>
             </div>
           `;
         }).join('');
@@ -1913,10 +1944,10 @@
 
           return `
             <div class="flex flex-col items-center space-y-0.5 flex-1">
-              <span class="text-xs font-black ${isCurrent ? 'text-[#E11D48]' : (b.count > 0 ? 'text-[#111113]' : 'text-[#A1A1AA]')} leading-tight">${b.count}회</span>
-              <span class="text-[10px] font-bold ${b.durationMin > 0 ? 'text-[#E11D48]' : 'text-[#D4D4D8]'} leading-tight">${b.durationMin}분</span>
+              <span class="text-xs font-black ${isCurrent ? 'text-[#BE123C]' : (b.count > 0 ? 'text-[#111113]' : 'text-[#52525B]')} leading-tight">${b.count}회</span>
+              <span class="text-xs font-bold ${b.durationMin > 0 ? 'text-[#BE123C]' : 'text-[#71717A]'} leading-tight">${b.durationMin}분</span>
               <div class="w-6 rounded-full ${color} transition-all duration-500 mt-1" style="height: ${heightPx}px;"></div>
-              <span class="text-xs ${isCurrent ? 'font-black text-[#E11D48]' : 'font-semibold text-[#71717A]'} pt-0.5">${b.label}</span>
+              <span class="text-xs ${isCurrent ? 'font-black text-[#BE123C]' : 'font-semibold text-[#52525B]'} pt-0.5">${b.label}</span>
             </div>
           `;
         }).join('');
@@ -1959,10 +1990,10 @@
 
           return `
             <div class="flex flex-col items-center space-y-0.5 flex-1">
-              <span class="text-xs font-black ${b.isCurrent ? 'text-[#E11D48]' : (b.count > 0 ? 'text-[#111113]' : 'text-[#A1A1AA]')} leading-tight">${b.count}회</span>
-              <span class="text-[10px] font-bold ${b.durationMin > 0 ? 'text-[#E11D48]' : 'text-[#D4D4D8]'} leading-tight">${b.durationMin}분</span>
+              <span class="text-xs font-black ${b.isCurrent ? 'text-[#BE123C]' : (b.count > 0 ? 'text-[#111113]' : 'text-[#52525B]')} leading-tight">${b.count}회</span>
+              <span class="text-xs font-bold ${b.durationMin > 0 ? 'text-[#BE123C]' : 'text-[#71717A]'} leading-tight">${b.durationMin}분</span>
               <div class="w-6 rounded-full ${color} transition-all duration-500 mt-1" style="height: ${heightPx}px;"></div>
-              <span class="text-xs ${b.isCurrent ? 'font-black text-[#E11D48]' : 'font-semibold text-[#71717A]'} pt-0.5">${b.label}</span>
+              <span class="text-xs ${b.isCurrent ? 'font-black text-[#BE123C]' : 'font-semibold text-[#52525B]'} pt-0.5">${b.label}</span>
             </div>
           `;
         }).join('');
@@ -2100,7 +2131,7 @@
         if (arcFreq) {
           const clampedFreq = Math.max(0, Math.min(100, pctFreq));
           arcFreq.style.strokeDashoffset = cFreq * (1 - clampedFreq / 100);
-          arcFreq.style.stroke = 'rgba(0, 0, 0, 0.30)';
+          arcFreq.style.stroke = '#64748B';
         }
 
         const v1 = document.getElementById('ringLegendVal1');
@@ -2160,16 +2191,17 @@
           });
         }
 
-        const todayBucket = dayBuckets[dayBuckets.length - 1];
-        const todayMin = todayBucket.durationMin;
+        const selectedDayBucket = selectedCalendarDate ? dayBuckets.find(b => b.dateStr === selectedCalendarDate) : null;
+        const activeDayBucket = selectedDayBucket || dayBuckets[dayBuckets.length - 1];
+        const activeDayMin = activeDayBucket.durationMin;
         const targetDailyMin = 60;
-        const pctTime = Math.min(100, Math.round((todayMin / targetDailyMin) * 100));
+        const pctTime = Math.min(100, Math.round((activeDayMin / targetDailyMin) * 100));
 
         const days7WithWorkout = dayBuckets.filter(b => b.count > 0).length;
         const pctDays = Math.min(100, Math.round((days7WithWorkout / 7) * 100));
 
-        const todayCount = todayBucket.count;
-        const pctFreq = todayCount > 0 ? 100 : 0;
+        const activeDayCount = activeDayBucket.count;
+        const pctFreq = activeDayCount > 0 ? 100 : 0;
 
         const total7Min = dayBuckets.reduce((s, b) => s + b.durationMin, 0);
         const total7Count = dayBuckets.reduce((s, b) => s + b.count, 0);
@@ -2180,21 +2212,22 @@
         if (metric2Label) metric2Label.textContent = '7일 평균:';
         if (metric2Val) metric2Val.textContent = `${total7Count}회 (${avgMin}분)`;
 
+        const dayRingLabel = activeDayBucket.isCurrent ? '오늘' : `${activeDayBucket.label}(${activeDayBucket.dayName})`;
         updateRings({
-          subtitle: '오늘 및 최근 7일 활동 현황',
+          subtitle: activeDayBucket.isCurrent ? '오늘 및 최근 7일 활동 현황' : `${dayRingLabel} 및 최근 7일 활동 현황`,
           badge: '일일 활동 기준',
           pctTime,
           valTimeText: `${pctTime}%`,
-          subTimeText: `${todayMin}분 / ${targetDailyMin}분`,
-          labelTimeText: '오늘 목표 시간 달성',
+          subTimeText: `${activeDayMin}분 / ${targetDailyMin}분`,
+          labelTimeText: `${dayRingLabel} 목표 시간 달성`,
           pctDays,
           valDaysText: `${pctDays}%`,
           subDaysText: `${days7WithWorkout}일 / 7일`,
           labelDaysText: '최근 7일 운동 일수',
           pctFreq,
           valFreqText: `${pctFreq}%`,
-          subFreqText: `${todayCount}회 완료`,
-          labelFreqText: '오늘 운동 완료 여부'
+          subFreqText: `${activeDayCount}회 완료`,
+          labelFreqText: `${dayRingLabel} 운동 완료 여부`
         });
 
         const maxM = Math.max(...dayBuckets.map(b => b.durationMin), 40);
@@ -2205,10 +2238,10 @@
           if (isSelected) barBg = 'bg-[#E11D48] ring-2 ring-[#BE123C]';
 
           return `
-            <div class="flex flex-col items-center space-y-1 flex-1 cursor-pointer group" onclick="selectCalendarDate('${b.dateStr}')" title="${b.dateStr}: ${b.durationMin}분">
-              <span class="text-[10px] font-black ${b.durationMin > 0 ? 'text-[#111113]' : 'text-[#A1A1AA]'}">${b.durationMin}분</span>
+            <div class="flex flex-col items-center space-y-1 flex-1 min-w-0 cursor-pointer group" onclick="selectCalendarDate('${b.dateStr}')" title="${b.dateStr}: ${b.durationMin}분">
+              <span class="text-xs font-black leading-none whitespace-nowrap ${b.durationMin > 0 ? (isSelected ? 'text-[#BE123C]' : 'text-[#111113]') : 'text-[#71717A]'}">${b.durationMin}분</span>
               <div class="w-6 rounded-full ${barBg} transition-all duration-500 group-hover:scale-105" style="height: ${heightPx}px;"></div>
-              <span class="text-[10px] ${b.isCurrent ? 'font-black text-[#E11D48]' : 'font-semibold text-[#71717A]'}">${b.label}</span>
+              <span class="text-xs leading-none whitespace-nowrap ${b.isCurrent || isSelected ? 'font-black text-[#BE123C]' : 'font-semibold text-[#52525B]'}">${b.label}</span>
             </div>
           `;
         }).join('');
@@ -2228,6 +2261,7 @@
           });
           const totalSec = bucket.reduce((s, r) => s + (Number(r.durationSec) || 0), 0);
           const durationMin = Math.round(totalSec / 60);
+          const workoutDays = new Set(bucket.map(r => getLocalDateKey(r.date))).size;
 
           let label = `${i}주 전`;
           if (i === 0) label = '이번 주';
@@ -2243,24 +2277,24 @@
             startIso: start.toISOString(),
             endIso: end.toISOString(),
             durationMin,
+            workoutDays,
             count: bucket.length,
             isCurrent: i === 0
           });
         }
 
-        const thisWeekBucket = weekBuckets[weekBuckets.length - 1];
+        const selectedWeekBucket = (selectedPeriodRange && selectedPeriodRange.type === 'week')
+          ? weekBuckets.find(b => b.key === selectedPeriodRange.key)
+          : null;
+        const activeWeekBucket = selectedWeekBucket || weekBuckets[weekBuckets.length - 1];
         const targetWeeklyMin = 180;
-        const pctTime = Math.min(100, Math.round((thisWeekBucket.durationMin / targetWeeklyMin) * 100));
+        const pctTime = Math.min(100, Math.round((activeWeekBucket.durationMin / targetWeeklyMin) * 100));
 
-        const nextMon = new Date(thisMonday.getTime() + 7 * 86400000);
-        const weekWorkoutDays = new Set(records.filter(r => {
-          const rd = parseDate(r.date);
-          return rd >= thisMonday && rd < nextMon;
-        }).map(r => r.date)).size;
+        const weekWorkoutDays = activeWeekBucket.workoutDays;
         const pctDays = Math.min(100, Math.round((weekWorkoutDays / 7) * 100));
 
         const targetWeeklyCount = Math.max(1, Math.round((Number(userGoals.monthCount) || 12) / 4));
-        const weekCount = thisWeekBucket.count;
+        const weekCount = activeWeekBucket.count;
         const pctFreq = Math.min(100, Math.round((weekCount / targetWeeklyCount) * 100));
 
         const total6Min = weekBuckets.reduce((s, b) => s + b.durationMin, 0);
@@ -2272,16 +2306,16 @@
         if (metric2Val) metric2Val.textContent = formatDurationKorean(avgWeeklyMin);
 
         updateRings({
-          subtitle: '이번 주 활동 현황',
+          subtitle: `${activeWeekBucket.label} 활동 현황`,
           badge: '주간 목표 대비',
           pctTime,
           valTimeText: `${pctTime}%`,
-          subTimeText: `${thisWeekBucket.durationMin}분 / ${targetWeeklyMin}분`,
+          subTimeText: `${activeWeekBucket.durationMin}분 / ${targetWeeklyMin}분`,
           labelTimeText: '주간 목표 시간 달성',
           pctDays,
           valDaysText: `${pctDays}%`,
           subDaysText: `${weekWorkoutDays}일 / 7일`,
-          labelDaysText: '이번 주 운동 일수',
+          labelDaysText: `${activeWeekBucket.label} 운동 일수`,
           pctFreq,
           valFreqText: `${pctFreq}%`,
           subFreqText: `${weekCount}회 / ${targetWeeklyCount}회`,
@@ -2296,10 +2330,10 @@
           if (isSelected) barBg = 'bg-[#E11D48] ring-2 ring-[#BE123C]';
 
           return `
-            <div class="flex flex-col items-center space-y-1 flex-1 cursor-pointer group" onclick="selectPeriodRange('week', '${b.key}', '${b.displayLabel}', '${b.startIso}', '${b.endIso}')" title="${b.displayLabel}: ${b.durationMin}분">
-              <span class="text-[10px] font-black ${b.durationMin > 0 ? (isSelected ? 'text-[#E11D48]' : (b.isCurrent ? 'text-[#E11D48]' : 'text-[#111113]')) : 'text-[#A1A1AA]'}">${b.durationMin}분</span>
+            <div class="flex flex-col items-center space-y-1 flex-1 min-w-0 cursor-pointer group" onclick="selectPeriodRange('week', '${b.key}', '${b.displayLabel}', '${b.startIso}', '${b.endIso}')" title="${b.displayLabel}: ${b.durationMin}분">
+              <span class="text-xs font-black leading-none whitespace-nowrap ${b.durationMin > 0 ? (isSelected || b.isCurrent ? 'text-[#BE123C]' : 'text-[#111113]') : 'text-[#71717A]'}">${b.durationMin}분</span>
               <div class="w-7 rounded-full ${barBg} transition-all duration-500 group-hover:scale-105" style="height: ${heightPx}px;"></div>
-              <span class="text-[10px] ${b.isCurrent || isSelected ? 'font-black text-[#E11D48]' : 'font-semibold text-[#71717A]'}">${b.label}</span>
+              <span class="text-xs leading-none whitespace-nowrap ${b.isCurrent || isSelected ? 'font-black text-[#BE123C]' : 'font-semibold text-[#52525B]'}">${b.label}</span>
             </div>
           `;
         }).join('');
@@ -2323,35 +2357,41 @@
           });
           const totalSec = bucket.reduce((s, r) => s + (Number(r.durationSec) || 0), 0);
           const durationMin = Math.round(totalSec / 60);
+          const workoutDays = new Set(bucket.map(r => getLocalDateKey(r.date))).size;
+          const totalDays = new Date(y, m + 1, 0).getDate();
 
           const key = `month_${y}_${m+1}`;
           const displayLabel = `${y}년 ${m + 1}월 기록`;
 
           monthBuckets.push({
             key,
+            year: y,
+            month: m,
             label: `${m + 1}월`,
             displayLabel,
             startIso: d.toISOString(),
             endIso: nextM.toISOString(),
             durationMin,
+            workoutDays,
+            totalDays,
             count: bucket.length,
             isCurrent: i === 0
           });
         }
 
-        const thisMonthBucket = monthBuckets[monthBuckets.length - 1];
+        const selectedMonthBucket = (selectedPeriodRange && selectedPeriodRange.type === 'month')
+          ? monthBuckets.find(b => b.key === selectedPeriodRange.key)
+          : null;
+        const activeMonthBucket = selectedMonthBucket || monthBuckets[monthBuckets.length - 1];
         const targetMonthlyMin = 720;
-        const pctTime = Math.min(100, Math.round((thisMonthBucket.durationMin / targetMonthlyMin) * 100));
+        const pctTime = Math.min(100, Math.round((activeMonthBucket.durationMin / targetMonthlyMin) * 100));
 
-        const monthWorkoutDays = new Set(records.filter(r => {
-          const rd = parseDate(r.date);
-          return rd && rd.getFullYear() === curY && rd.getMonth() === curM;
-        }).map(r => r.date)).size;
-        const totalDaysInCurMonth = new Date(curY, curM + 1, 0).getDate();
-        const pctDays = Math.min(100, Math.round((monthWorkoutDays / totalDaysInCurMonth) * 100));
+        const monthWorkoutDays = activeMonthBucket.workoutDays;
+        const totalDaysInActiveMonth = activeMonthBucket.totalDays;
+        const pctDays = Math.min(100, Math.round((monthWorkoutDays / totalDaysInActiveMonth) * 100));
 
         const targetMonthlyCount = Number(userGoals.monthCount) || 12;
-        const monthCount = thisMonthBucket.count;
+        const monthCount = activeMonthBucket.count;
         const pctFreq = Math.min(100, Math.round((monthCount / targetMonthlyCount) * 100));
 
         const total6Min = monthBuckets.reduce((s, b) => s + b.durationMin, 0);
@@ -2363,16 +2403,16 @@
         if (metric2Val) metric2Val.textContent = formatDurationKorean(avgMonthlyMin);
 
         updateRings({
-          subtitle: `${curM + 1}월 활동 현황`,
+          subtitle: `${activeMonthBucket.month + 1}월 활동 현황`,
           badge: '월간 목표 대비',
           pctTime,
           valTimeText: `${pctTime}%`,
-          subTimeText: `${thisMonthBucket.durationMin}분 / ${targetMonthlyMin}분`,
+          subTimeText: `${activeMonthBucket.durationMin}분 / ${targetMonthlyMin}분`,
           labelTimeText: '월간 목표 시간 달성',
           pctDays,
           valDaysText: `${pctDays}%`,
-          subDaysText: `${monthWorkoutDays}일 / ${totalDaysInCurMonth}일`,
-          labelDaysText: '이번 달 운동 일수',
+          subDaysText: `${monthWorkoutDays}일 / ${totalDaysInActiveMonth}일`,
+          labelDaysText: activeMonthBucket.isCurrent ? '이번 달 운동 일수' : `${activeMonthBucket.month + 1}월 운동 일수`,
           pctFreq,
           valFreqText: `${pctFreq}%`,
           subFreqText: `${monthCount}회 / ${targetMonthlyCount}회`,
@@ -2387,10 +2427,10 @@
           if (isSelected) barBg = 'bg-[#E11D48] ring-2 ring-[#BE123C]';
 
           return `
-            <div class="flex flex-col items-center space-y-1 flex-1 cursor-pointer group" onclick="selectPeriodRange('month', '${b.key}', '${b.displayLabel}', '${b.startIso}', '${b.endIso}')" title="${b.displayLabel}: ${b.durationMin}분">
-              <span class="text-[10px] font-black ${b.durationMin > 0 ? (isSelected ? 'text-[#E11D48]' : (b.isCurrent ? 'text-[#E11D48]' : 'text-[#111113]')) : 'text-[#A1A1AA]'}">${b.durationMin}분</span>
+            <div class="flex flex-col items-center space-y-1 flex-1 min-w-0 cursor-pointer group" onclick="selectPeriodRange('month', '${b.key}', '${b.displayLabel}', '${b.startIso}', '${b.endIso}')" title="${b.displayLabel}: ${b.durationMin}분">
+              <span class="text-xs font-black leading-none whitespace-nowrap ${b.durationMin > 0 ? (isSelected || b.isCurrent ? 'text-[#BE123C]' : 'text-[#111113]') : 'text-[#71717A]'}">${b.durationMin}분</span>
               <div class="w-7 rounded-full ${barBg} transition-all duration-500 group-hover:scale-105" style="height: ${heightPx}px;"></div>
-              <span class="text-[10px] ${b.isCurrent || isSelected ? 'font-black text-[#E11D48]' : 'font-semibold text-[#71717A]'}">${b.label}</span>
+              <span class="text-xs leading-none whitespace-nowrap ${b.isCurrent || isSelected ? 'font-black text-[#BE123C]' : 'font-semibold text-[#52525B]'}">${b.label}</span>
             </div>
           `;
         }).join('');
@@ -2414,6 +2454,8 @@
           });
           const totalSec = bucket.reduce((s, r) => s + (Number(r.durationSec) || 0), 0);
           const durationMin = Math.round(totalSec / 60);
+          const workoutDays = new Set(bucket.map(r => getLocalDateKey(r.date))).size;
+          const totalDays = ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0) ? 366 : 365;
 
           const key = `year_${y}`;
           const displayLabel = `${y}년 전체 기록`;
@@ -2426,24 +2468,26 @@
             startIso: start.toISOString(),
             endIso: end.toISOString(),
             durationMin,
+            workoutDays,
+            totalDays,
             count: bucket.length,
             isCurrent: i === 0
           });
         }
 
-        const thisYearBucket = yearBuckets[yearBuckets.length - 1];
+        const selectedYearBucket = (selectedPeriodRange && selectedPeriodRange.type === 'year')
+          ? yearBuckets.find(b => b.key === selectedPeriodRange.key)
+          : null;
+        const activeYearBucket = selectedYearBucket || yearBuckets[yearBuckets.length - 1];
         const targetYearlyMin = (Number(userGoals.yearCount) || 120) * 60;
-        const pctTime = Math.min(100, Math.round((thisYearBucket.durationMin / targetYearlyMin) * 100));
+        const pctTime = Math.min(100, Math.round((activeYearBucket.durationMin / targetYearlyMin) * 100));
 
-        const yearWorkoutDays = new Set(records.filter(r => {
-          const rd = parseDate(r.date);
-          return rd && rd.getFullYear() === curY;
-        }).map(r => r.date)).size;
-        const totalDaysInCurYear = ((curY % 4 === 0 && curY % 100 !== 0) || curY % 400 === 0) ? 366 : 365;
-        const pctDays = Math.min(100, Math.round((yearWorkoutDays / totalDaysInCurYear) * 100));
+        const yearWorkoutDays = activeYearBucket.workoutDays;
+        const totalDaysInActiveYear = activeYearBucket.totalDays;
+        const pctDays = Math.min(100, Math.round((yearWorkoutDays / totalDaysInActiveYear) * 100));
 
         const targetYearlyCount = Number(userGoals.yearCount) || 120;
-        const yearCount = thisYearBucket.count;
+        const yearCount = activeYearBucket.count;
         const pctFreq = Math.min(100, Math.round((yearCount / targetYearlyCount) * 100));
 
         const total5YearMin = yearBuckets.reduce((s, b) => s + b.durationMin, 0);
@@ -2455,16 +2499,16 @@
         if (metric2Val) metric2Val.textContent = formatDurationKorean(avgYearlyMin);
 
         updateRings({
-          subtitle: `${curY}년 활동 현황`,
+          subtitle: `${activeYearBucket.year}년 활동 현황`,
           badge: '연간 목표 대비',
           pctTime,
           valTimeText: `${pctTime}%`,
-          subTimeText: `${formatDurationKorean(thisYearBucket.durationMin)} / ${Math.round(targetYearlyMin / 60)}시간`,
+          subTimeText: `${formatDurationKorean(activeYearBucket.durationMin)} / ${Math.round(targetYearlyMin / 60)}시간`,
           labelTimeText: '연간 목표 시간 달성',
           pctDays,
           valDaysText: `${pctDays}%`,
-          subDaysText: `${yearWorkoutDays}일 / ${totalDaysInCurYear}일`,
-          labelDaysText: '올해 운동 일수',
+          subDaysText: `${yearWorkoutDays}일 / ${totalDaysInActiveYear}일`,
+          labelDaysText: activeYearBucket.isCurrent ? '올해 운동 일수' : `${activeYearBucket.year}년 운동 일수`,
           pctFreq,
           valFreqText: `${pctFreq}%`,
           subFreqText: `${yearCount}회 / ${targetYearlyCount}회`,
@@ -2483,10 +2527,10 @@
             : `${b.durationMin}m`;
 
           return `
-            <div class="flex flex-col items-center space-y-1 flex-1 cursor-pointer group" onclick="selectPeriodRange('year', '${b.key}', '${b.displayLabel}', '${b.startIso}', '${b.endIso}')" title="${b.displayLabel}: ${formatDurationKorean(b.durationMin)} (${b.count}회)">
-              <span class="text-[10px] font-black ${b.durationMin > 0 ? (isSelected ? 'text-[#E11D48]' : (b.isCurrent ? 'text-[#E11D48]' : 'text-[#111113]')) : 'text-[#A1A1AA]'}">${timeLabel}</span>
+            <div class="flex flex-col items-center space-y-1 flex-1 min-w-0 cursor-pointer group" onclick="selectPeriodRange('year', '${b.key}', '${b.displayLabel}', '${b.startIso}', '${b.endIso}')" title="${b.displayLabel}: ${formatDurationKorean(b.durationMin)} (${b.count}회)">
+              <span class="text-xs font-black leading-none whitespace-nowrap ${b.durationMin > 0 ? (isSelected || b.isCurrent ? 'text-[#BE123C]' : 'text-[#111113]') : 'text-[#71717A]'}">${timeLabel}</span>
               <div class="w-8 rounded-full ${barBg} transition-all duration-500 group-hover:scale-105" style="height: ${heightPx}px;"></div>
-              <span class="text-[10px] ${b.isCurrent || isSelected ? 'font-black text-[#E11D48]' : 'font-semibold text-[#71717A]'}">${b.label}</span>
+              <span class="text-xs leading-none whitespace-nowrap ${b.isCurrent || isSelected ? 'font-black text-[#BE123C]' : 'font-semibold text-[#52525B]'}">${b.label}</span>
             </div>
           `;
         }).join('');
@@ -2497,9 +2541,9 @@
       btn.addEventListener('click', () => {
         feedGraphUnit = btn.dataset.feedUnit;
         document.querySelectorAll('.feed-unit-btn').forEach(b => {
-          b.className = 'feed-unit-btn px-2.5 py-1 rounded-full text-[#71717A] hover:text-[#111113] transition';
+          b.className = 'feed-unit-btn px-3 py-2 min-h-[36px] rounded-full text-[#52525B] hover:text-[#111113] transition active:scale-95';
         });
-        btn.className = 'feed-unit-btn px-2.5 py-1 rounded-full bg-[#18181B] text-white shadow-sm transition';
+        btn.className = 'feed-unit-btn px-3 py-2 min-h-[36px] rounded-full bg-[#18181B] text-white shadow-sm transition active:scale-95';
         const hintElem = document.getElementById('feedChartHint');
         if (hintElem) {
           if (feedGraphUnit === 'daily') hintElem.textContent = '막대를 눌러 날짜별 확인';
@@ -2639,7 +2683,17 @@
         const dateStr = item.date ? `${d.getMonth()+1}/${d.getDate()}` : '';
         const durMin = item.durationText || Math.round((item.durationSec || 0) / 60) + '분';
         const isBodyweight = String(item.type || '').includes('맨몸');
-        const roundLabel = isBodyweight ? `${item.rounds || 1}세트` : `${item.rounds || 1}R`;
+        const roundCount = Number(item.rounds) || 1;
+        const showRoundBadge = isBodyweight || item.source === 'SmartThings' || roundCount > 1;
+        const roundBadgeHtml = showRoundBadge
+          ? `<span class="px-2 py-0.5 rounded-md bg-white border border-black/[0.04] text-xs font-bold text-[#18181B] flex-shrink-0">${isBodyweight ? `${roundCount}세트` : `${roundCount}R`}</span>`
+          : '';
+        const notesHtml = item.notes
+          ? `<span class="text-xs text-[#52525B] truncate">${escapeHtml(item.notes)}</span>`
+          : '';
+        const subRowHtml = (roundBadgeHtml || notesHtml)
+          ? `<div class="text-xs text-[#52525B] mt-1 flex items-center space-x-1.5 font-semibold truncate">${roundBadgeHtml}${notesHtml}</div>`
+          : '';
         const iconColorClass = getTypeColorClass(item.type);
 
         return `
@@ -2647,26 +2701,23 @@
             <div class="flex items-center space-x-3 min-w-0 flex-1 pr-2">
               <div class="w-12 py-1.5 rounded-xl bg-white border border-black/[0.04] text-center flex-shrink-0 shadow-sm">
                 <span class="text-xs font-black text-[#111113] block leading-tight">${dateStr}</span>
-                <span class="text-xs font-semibold text-[#71717A] block mt-0.5">${dayStr.slice(0, 1)}</span>
+                <span class="text-xs font-semibold text-[#52525B] block mt-0.5">${dayStr.slice(0, 1)}</span>
               </div>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center space-x-1.5">
                   <span class="${iconColorClass} flex-shrink-0">${getTypeIconSvg(item.type, 'w-3.5 h-3.5')}</span>
                   <span class="text-sm font-black text-[#111113] truncate">${escapeHtml(item.type)}</span>
-                  <span class="text-xs px-2 py-0.5 rounded-full font-bold flex-shrink-0 ${item.source === 'SmartThings' ? 'bg-[#FFF1F2] text-[#E11D48]' : 'bg-[#E4E4E7] text-[#71717A]'}">
+                  <span class="text-xs px-2 py-0.5 rounded-full font-bold flex-shrink-0 ${item.source === 'SmartThings' ? 'bg-[#FFF1F2] text-[#BE123C]' : 'bg-[#E4E4E7] text-[#3F3F46]'}">
                     ${item.source === 'SmartThings' ? 'ST 인터벌' : '수동'}
                   </span>
                 </div>
-                <div class="text-xs text-[#71717A] mt-1 flex items-center space-x-1.5 font-semibold truncate">
-                  <span class="px-2 py-0.5 rounded-md bg-white border border-black/[0.04] text-xs font-bold text-[#18181B]">${roundLabel}</span>
-                  ${item.notes ? `<span class="text-xs text-[#71717A] truncate">${escapeHtml(item.notes)}</span>` : ''}
-                </div>
+                ${subRowHtml}
               </div>
             </div>
 
             <div class="flex items-center space-x-2 text-right flex-shrink-0">
               <span class="text-base font-black text-[#111113]">${durMin}</span>
-              <span class="text-[#A1A1AA] text-sm font-bold">&rsaquo;</span>
+              <span class="text-[#52525B] text-base font-bold">&rsaquo;</span>
             </div>
           </div>
         `;
@@ -2717,7 +2768,7 @@
       grid.innerHTML = '';
 
       for (let i = 0; i < firstDayIndex; i++) {
-        grid.innerHTML += `<div class="h-9"></div>`;
+        grid.innerHTML += `<div class="h-11"></div>`;
       }
 
       const today = new Date();
@@ -2743,7 +2794,7 @@
         }
 
         grid.innerHTML += `
-          <button type="button" class="h-9 rounded-xl flex flex-col items-center justify-center relative transition ${bgClass}" onclick="selectCalendarDate('${dateStr}')">
+          <button type="button" class="h-11 rounded-xl flex flex-col items-center justify-center relative transition active:scale-95 ${bgClass}" onclick="selectCalendarDate('${dateStr}')">
             <span class="text-xs leading-none">${d}</span>
             <div class="h-2 flex items-center justify-center">${dotHtml}</div>
           </button>
@@ -2849,6 +2900,7 @@
       calYear = now.getFullYear();
       calMonth = now.getMonth();
       selectedCalendarDate = null;
+      selectedPeriodRange = null;
       feedVisibleLimit = 10;
       renderCalendar();
       renderFeedActivityCard();
@@ -3401,6 +3453,21 @@
       });
     }
 
+    // 모든 모달 바깥 영역(백드롭) 클릭 및 ESC 키 닫기 지원
+    const allModals = ['goalModal', 'goalHistoryModal', 'recordModal', 'sheetModal', 'installGuideModal']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+    allModals.forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.add('hidden');
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        allModals.forEach(modal => modal.classList.add('hidden'));
+      }
+    });
+
     // 크롬 PWA 설치 가능 이벤트 감지
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -3411,7 +3478,7 @@
       }
       if (installStatusBadge) {
         installStatusBadge.textContent = '설치 가능';
-        installStatusBadge.className = 'text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full';
+        installStatusBadge.className = 'text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full';
       }
     });
 
@@ -3420,12 +3487,13 @@
       deferredInstallPrompt = null;
       if (btnInstallPwa) {
         btnInstallPwa.classList.add('hidden');
+        btnInstallPwa.classList.remove('inline-flex');
       }
       if (installStatusBadge) {
         installStatusBadge.textContent = '설치 완료';
-        installStatusBadge.className = 'text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full';
+        installStatusBadge.className = 'text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full';
       }
-      showToast('🎉 앱이 성공적으로 설치되었습니다!');
+      showToast('앱이 성공적으로 설치되었습니다!');
     });
 
     async function handleInstallTrigger() {
@@ -3453,20 +3521,23 @@
     // 독립 앱(Standalone) 모드로 이미 실행 중인지 확인
     const isStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     if (isStandaloneMode) {
-      if (btnInstallPwa) btnInstallPwa.classList.add('hidden');
+      if (btnInstallPwa) {
+        btnInstallPwa.classList.add('hidden');
+        btnInstallPwa.classList.remove('inline-flex');
+      }
       if (installStatusBadge) {
         installStatusBadge.textContent = '앱 실행 중';
-        installStatusBadge.className = 'text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full';
+        installStatusBadge.className = 'text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full';
       }
     } else {
-      // 일반 브라우저에서는 항상 상단 설치 버튼 활성화하여 언제든 가이드/설치 가능하도록 제공
+      // 실제 설치 가능(beforeinstallprompt) 전까지는 헤더 공간을 아끼고 설정 모달에서만 안내
       if (btnInstallPwa) {
-        btnInstallPwa.classList.remove('hidden');
-        btnInstallPwa.classList.add('inline-flex');
+        btnInstallPwa.classList.add('hidden');
+        btnInstallPwa.classList.remove('inline-flex');
       }
       if (installStatusBadge) {
         installStatusBadge.textContent = isSecureContextPwa ? '설치 대기' : '로컬 서버 필요';
-        installStatusBadge.className = isSecureContextPwa ? 'text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full' : 'text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full';
+        installStatusBadge.className = isSecureContextPwa ? 'text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full' : 'text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full';
       }
     }
   </script>

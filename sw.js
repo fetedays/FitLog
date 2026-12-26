@@ -1,5 +1,5 @@
 // 핏로그 (FitLog) PWA Service Worker
-const CACHE_NAME = 'fitlog-cache-v1.0.4';
+const CACHE_NAME = 'fitlog-cache-v1.0.5';
 
 const PRECACHE_ASSETS = [
   './',
